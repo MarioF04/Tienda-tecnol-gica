@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda - TechStore</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">🔷 TechStore</h1>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="registro.html">Registrarse</a></li>
+                    <li><a href="tienda.html" class="active">Tienda</a></li>
+                    <li id="carritoNav" style="display: none;"><a href="carrito.html">🛒 Carrito (<span id="cantidadCarrito">0</span>)</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sección de Login -->
+    <section id="loginSection" class="form-section">
+        <div class="container">
+            <div class="form-container">
+                <h2>Iniciar Sesión</h2>
+                <p class="form-subtitle">Ingresa tus credenciales para acceder a la tienda</p>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="usuario">Usuario *</label>
+                        <input type="text" id="usuario" name="usuario" required placeholder="Ingresa tu usuario">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Contraseña *</label>
+                        <input type="password" id="password" name="password" required placeholder="Ingresa tu contraseña">
+                    </div>
+
+                    <div id="mensajeError" class="mensaje-error" style="display: none;">
+                        ❌ Usuario o contraseña incorrectos. Intenta de nuevo.
+                    </div>
+
+                    <button type="submit" class="btn-submit">Iniciar Sesión</button>
+                </form>
+
+                <div class="info-credenciales">
+                    <p>💡 <strong>Credenciales de acceso:</strong></p>
+                    <p>Usuario: <strong>alumno</strong></p>
+                    <p>Contraseña: <strong>2025</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Productos (oculta hasta hacer login) -->
+    <section id="productosSection" class="productos-tienda" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <p class="bienvenida-usuario" id="bienvenidaUsuario"></p>
+
+            <!-- Grid de Productos -->
+            <div class="productos-grid-tienda">
+                
+<div class="productos-grid-tienda">
+                
+                <!-- ========== LAPTOPS ========== -->
+                
+                <!-- Laptop 1 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500" alt="Laptop Pro 15">
+                    <div class="producto-info">
+                        <h3>Laptop Pro 15"</h3>
+                        <p class="descripcion">Intel i7, 16GB RAM, 512GB SSD</p>
+                        <p class="precio">Q7,999</p>
+                        <div class="producto-controles">
+                            <label for="cantidad1">Cantidad:</label>
+                            <input type="number" id="cantidad1" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Laptop Pro 15', 7999, 'cantidad1')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Laptop 2 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=500" alt="Laptop Gaming">
+                    <div class="producto-info">
+                        <h3>Laptop Gaming RTX</h3>
+                        <p class="descripcion">Intel i9, 32GB RAM, 1TB SSD, RTX 4060</p>
+                        <p class="precio">Q12,499</p>
+                        <div class="producto-controles">
+                            <label for="cantidad2">Cantidad:</label>
+                            <input type="number" id="cantidad2" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Laptop Gaming RTX', 12499, 'cantidad2')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Laptop 3 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500" alt="Laptop Ultrabook">
+                    <div class="producto-info">
+                        <h3>Ultrabook Air 13"</h3>
+                        <p class="descripcion">Intel i5, 8GB RAM, 256GB SSD, Ultra delgada</p>
+                        <p class="precio">Q5,499</p>
+                        <div class="producto-controles">
+                            <label for="cantidad3">Cantidad:</label>
+                            <input type="number" id="cantidad3" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Ultrabook Air 13', 5499, 'cantidad3')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== SMARTPHONES ========== -->
+
+                <!-- Smartphone 1 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" alt="Smartphone X">
+                    <div class="producto-info">
+                        <h3>Smartphone X Pro</h3>
+                        <p class="descripcion">128GB, Cámara 48MP, 5G</p>
+                        <p class="precio">Q4,599</p>
+                        <div class="producto-controles">
+                            <label for="cantidad4">Cantidad:</label>
+                            <input type="number" id="cantidad4" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Smartphone X Pro', 4599, 'cantidad4')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smartphone 2 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=500" alt="Smartphone Ultra">
+                    <div class="producto-info">
+                        <h3>Smartphone Ultra Max</h3>
+                        <p class="descripcion">256GB, Cámara 108MP, Pantalla 6.8"</p>
+                        <p class="precio">Q6,999</p>
+                        <div class="producto-controles">
+                            <label for="cantidad5">Cantidad:</label>
+                            <input type="number" id="cantidad5" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Smartphone Ultra Max', 6999, 'cantidad5')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smartphone 3 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500" alt="Smartphone Lite">
+                    <div class="producto-info">
+                        <h3>Smartphone Lite Plus</h3>
+                        <p class="descripcion">64GB, Cámara 32MP, Batería 5000mAh</p>
+                        <p class="precio">Q2,899</p>
+                        <div class="producto-controles">
+                            <label for="cantidad6">Cantidad:</label>
+                            <input type="number" id="cantidad6" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Smartphone Lite Plus', 2899, 'cantidad6')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== AURICULARES ========== -->
+
+                <!-- Auriculares 1 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Auriculares Premium">
+                    <div class="producto-info">
+                        <h3>Auriculares Premium</h3>
+                        <p class="descripcion">Cancelación de ruido, Bluetooth 5.0</p>
+                        <p class="precio">Q1,299</p>
+                        <div class="producto-controles">
+                            <label for="cantidad7">Cantidad:</label>
+                            <input type="number" id="cantidad7" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Auriculares Premium', 1299, 'cantidad7')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Auriculares 2 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500" alt="Auriculares Gaming">
+                    <div class="producto-info">
+                        <h3>Auriculares Gaming RGB</h3>
+                        <p class="descripcion">Sonido envolvente 7.1, Micrófono extraíble</p>
+                        <p class="precio">Q899</p>
+                        <div class="producto-controles">
+                            <label for="cantidad8">Cantidad:</label>
+                            <input type="number" id="cantidad8" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Auriculares Gaming RGB', 899, 'cantidad8')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Auriculares 3 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500" alt="Earbuds">
+                    <div class="producto-info">
+                        <h3>Earbuds Inalámbricos</h3>
+                        <p class="descripcion">True Wireless, Estuche de carga, IPX4</p>
+                        <p class="precio">Q599</p>
+                        <div class="producto-controles">
+                            <label for="cantidad9">Cantidad:</label>
+                            <input type="number" id="cantidad9" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Earbuds Inalámbricos', 599, 'cantidad9')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== TABLETS ========== -->
+
+                <!-- Tablet 1 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1561154464-82e9adf32764?w=500" alt="Tablet Ultra">
+                    <div class="producto-info">
+                        <h3>Tablet Ultra 10"</h3>
+                        <p class="descripcion">64GB, Pantalla AMOLED</p>
+                        <p class="precio">Q3,499</p>
+                        <div class="producto-controles">
+                            <label for="cantidad10">Cantidad:</label>
+                            <input type="number" id="cantidad10" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Tablet Ultra 10', 3499, 'cantidad10')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tablet 2 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500" alt="Tablet Pro">
+                    <div class="producto-info">
+                        <h3>Tablet Pro 12.9"</h3>
+                        <p class="descripcion">256GB, M2 Chip, Magic Keyboard compatible</p>
+                        <p class="precio">Q8,999</p>
+                        <div class="producto-controles">
+                            <label for="cantidad11">Cantidad:</label>
+                            <input type="number" id="cantidad11" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Tablet Pro 12.9', 8999, 'cantidad11')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tablet 3 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500" alt="Tablet Kids">
+                    <div class="producto-info">
+                        <h3>Tablet Kids 8"</h3>
+                        <p class="descripcion">32GB, Control parental, Funda protectora</p>
+                        <p class="precio">Q1,499</p>
+                        <div class="producto-controles">
+                            <label for="cantidad12">Cantidad:</label>
+                            <input type="number" id="cantidad12" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Tablet Kids 8', 1499, 'cantidad12')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== SMARTWATCHES ========== -->
+
+                <!-- Smartwatch 1 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500" alt="Smartwatch">
+                    <div class="producto-info">
+                        <h3>Smartwatch Sport</h3>
+                        <p class="descripcion">Monitor cardíaco, GPS, Resistente al agua</p>
+                        <p class="precio">Q1,899</p>
+                        <div class="producto-controles">
+                            <label for="cantidad13">Cantidad:</label>
+                            <input type="number" id="cantidad13" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Smartwatch Sport', 1899, 'cantidad13')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smartwatch 2 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500" alt="Smartwatch Ultra">
+                    <div class="producto-info">
+                        <h3>Smartwatch Ultra Max</h3>
+                        <p class="descripcion">Pantalla AMOLED, 50+ modos deportivos, 7 días batería</p>
+                        <p class="precio">Q2,799</p>
+                        <div class="producto-controles">
+                            <label for="cantidad14">Cantidad:</label>
+                            <input type="number" id="cantidad14" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Smartwatch Ultra Max', 2799, 'cantidad14')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smartwatch 3 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=500" alt="Smartwatch Classic">
+                    <div class="producto-info">
+                        <h3>Smartwatch Classic</h3>
+                        <p class="descripcion">Diseño elegante, Notificaciones, Pantalla táctil</p>
+                        <p class="precio">Q1,299</p>
+                        <div class="producto-controles">
+                            <label for="cantidad15">Cantidad:</label>
+                            <input type="number" id="cantidad15" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Smartwatch Classic', 1299, 'cantidad15')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== ACCESORIOS ========== -->
+
+                <!-- Accesorio 1 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500" alt="Teclado Mecánico">
+                    <div class="producto-info">
+                        <h3>Teclado Mecánico RGB</h3>
+                        <p class="descripcion">Switch mecánico, Retroiluminado</p>
+                        <p class="precio">Q899</p>
+                        <div class="producto-controles">
+                            <label for="cantidad16">Cantidad:</label>
+                            <input type="number" id="cantidad16" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Teclado Mecánico RGB', 899, 'cantidad16')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accesorio 2 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=500" alt="Mouse Gaming">
+                    <div class="producto-info">
+                        <h3>Mouse Gaming Pro</h3>
+                        <p class="descripcion">16000 DPI, RGB, 8 botones programables</p>
+                        <p class="precio">Q599</p>
+                        <div class="producto-controles">
+                            <label for="cantidad17">Cantidad:</label>
+                            <input type="number" id="cantidad17" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Mouse Gaming Pro', 599, 'cantidad17')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accesorio 3 -->
+                <div class="producto-item">
+                    <img src="https://images.unsplash.com/photo-1625948515291-69613efd103f?w=500" alt="Webcam HD">
+                    <div class="producto-info">
+                        <h3>Webcam Full HD 1080p</h3>
+                        <p class="descripcion">Micrófono integrado, Enfoque automático</p>
+                        <p class="precio">Q799</p>
+                        <div class="producto-controles">
+                            <label for="cantidad18">Cantidad:</label>
+                            <input type="number" id="cantidad18" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-agregar" onclick="agregarAlCarrito('Webcam Full HD 1080p', 799, 'cantidad18')">
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Botón para ir al carrito -->
+            <div class="acciones-tienda">
+                <a href="carrito.html" class="btn-ver-carrito">Ver Carrito de Compras</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 TechStore. Todos los derechos reservados.</p>
+            <p>Proyecto Final - Programación 2</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/carrito.js"></script>
+</body>
+</html>

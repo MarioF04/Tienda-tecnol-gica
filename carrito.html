@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - TechStore</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">🔷 TechStore</h1>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="registro.html">Registrarse</a></li>
+                    <li><a href="tienda.html">Tienda</a></li>
+                    <li><a href="carrito.html" class="active">🛒 Carrito</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sección del Carrito -->
+    <section class="carrito-section">
+        <div class="container">
+            <h2 class="section-title">Tu Carrito de Compras</h2>
+
+            <!-- Carrito Vacío -->
+            <div id="carritoVacio" class="carrito-vacio" style="display: none;">
+                <p>🛒 Tu carrito está vacío</p>
+                <a href="tienda.html" class="btn-secondary">Volver a la Tienda</a>
+            </div>
+
+            <!-- Carrito con Productos -->
+            <div id="carritoConProductos" style="display: none;">
+                
+                <!-- Tabla de Productos -->
+                <div class="carrito-tabla">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio</th>
+                                <th>Cantidad</th>
+                                <th>Subtotal</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaCarrito">
+                            <!-- Los productos se agregarán aquí con JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Resumen del Pedido -->
+                <div class="resumen-pedido">
+                    <h3>Resumen del Pedido</h3>
+                    
+                    <div class="resumen-linea">
+                        <span>Subtotal:</span>
+                        <span id="subtotalCarrito">Q0.00</span>
+                    </div>
+                    
+                    <div class="resumen-linea">
+                        <span>Envío:</span>
+                        <span id="costoEnvio">Q0.00</span>
+                    </div>
+                    
+                    <div class="resumen-linea total">
+                        <span>Total:</span>
+                        <span id="totalCarrito">Q0.00</span>
+                    </div>
+
+                    <!-- Opciones de Envío (Radio Buttons) -->
+                    <div class="opciones-envio">
+                        <h4>Método de Envío:</h4>
+                        <label class="radio-label">
+                            <input type="radio" name="envio" value="0" checked onchange="calcularTotal()">
+                            Recoger en tienda (Gratis)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="envio" value="50" onchange="calcularTotal()">
+                            Envío estándar (Q50)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="envio" value="100" onchange="calcularTotal()">
+                            Envío express (Q100)
+                        </label>
+                    </div>
+
+                    <!-- Método de Pago (Select) -->
+                    <div class="metodo-pago">
+                        <h4>Método de Pago:</h4>
+                        <select id="metodoPago" class="select-pago">
+                            <option value="">Seleccione un método</option>
+                            <option value="tarjeta">Tarjeta de Crédito/Débito</option>
+                            <option value="efectivo">Efectivo contra entrega</option>
+                            <option value="transferencia">Transferencia Bancaria</option>
+                        </select>
+                    </div>
+
+                    <!-- Opciones Adicionales (Checkboxes) -->
+                    <div class="opciones-adicionales">
+                        <h4>Opciones Adicionales:</h4>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="factura">
+                            Solicitar factura
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="regalo">
+                            Es un regalo (incluir tarjeta)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="garantia">
+                            Garantía extendida (+Q200)
+                        </label>
+                    </div>
+
+                    <!-- Comentarios -->
+                    <div class="comentarios-pedido">
+                        <h4>Comentarios o Instrucciones:</h4>
+                        <textarea id="comentarios" rows="3" placeholder="Ej: Llamar antes de entregar, dejar en portería, etc."></textarea>
+                    </div>
+
+                    <div class="acciones-carrito">
+                        <button onclick="vaciarCarrito()" class="btn-vaciar">Vaciar Carrito</button>
+                        <button onclick="finalizarCompra()" class="btn-finalizar">Finalizar Compra</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 TechStore. Todos los derechos reservados.</p>
+            <p>Proyecto Final - Programación 2</p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== CARGAR Y MOSTRAR CARRITO ==========
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            mostrarCarrito();
+        });
+
+        function mostrarCarrito() {
+            const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            const carritoVacio = document.getElementById('carritoVacio');
+            const carritoConProductos = document.getElementById('carritoConProductos');
+            const tablaCarrito = document.getElementById('tablaCarrito');
+
+            if (carrito.length === 0) {
+                carritoVacio.style.display = 'block';
+                carritoConProductos.style.display = 'none';
+            } else {
+                carritoVacio.style.display = 'none';
+                carritoConProductos.style.display = 'block';
+
+                // Limpiar tabla
+                tablaCarrito.innerHTML = '';
+
+                // Agregar cada producto
+                carrito.forEach((producto, index) => {
+                    const fila = document.createElement('tr');
+                    fila.innerHTML = `
+                        <td>${producto.nombre}</td>
+                        <td>Q${producto.precio.toLocaleString()}</td>
+                        <td>
+                            <input type="number" value="${producto.cantidad}" min="1" max="10" 
+                                   onchange="actualizarCantidad(${index}, this.value)" 
+                                   class="input-cantidad-carrito">
+                        </td>
+                        <td>Q${(producto.precio * producto.cantidad).toLocaleString()}</td>
+                        <td>
+                            <button onclick="eliminarProducto(${index})" class="btn-eliminar">🗑️</button>
+                        </td>
+                    `;
+                    tablaCarrito.appendChild(fila);
+                });
+
+                calcularTotal();
+            }
+        }
+
+        function calcularTotal() {
+            const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            let subtotal = 0;
+
+            carrito.forEach(producto => {
+                subtotal += producto.precio * producto.cantidad;
+            });
+
+            // Obtener costo de envío
+            const envioSeleccionado = document.querySelector('input[name="envio"]:checked');
+            const costoEnvio = envioSeleccionado ? parseInt(envioSeleccionado.value) : 0;
+
+            // Verificar garantía extendida
+            const garantia = document.getElementById('garantia');
+            const costoGarantia = (garantia && garantia.checked) ? 200 : 0;
+
+            const total = subtotal + costoEnvio + costoGarantia;
+
+            // Mostrar valores
+            document.getElementById('subtotalCarrito').textContent = `Q${subtotal.toLocaleString()}`;
+            document.getElementById('costoEnvio').textContent = `Q${costoEnvio.toLocaleString()}`;
+            document.getElementById('totalCarrito').textContent = `Q${total.toLocaleString()}`;
+        }
+
+        function actualizarCantidad(index, nuevaCantidad) {
+            nuevaCantidad = parseInt(nuevaCantidad);
+            
+            if (nuevaCantidad < 1 || nuevaCantidad > 10) {
+                alert('La cantidad debe estar entre 1 y 10');
+                mostrarCarrito();
+                return;
+            }
+
+            let carrito = JSON.parse(localStorage.getItem('carrito'));
+            carrito[index].cantidad = nuevaCantidad;
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            
+            mostrarCarrito();
+        }
+
+        function eliminarProducto(index) {
+            if (confirm('¿Estás seguro de eliminar este producto?')) {
+                let carrito = JSON.parse(localStorage.getItem('carrito'));
+                carrito.splice(index, 1);
+                localStorage.setItem('carrito', JSON.stringify(carrito));
+                mostrarCarrito();
+            }
+        }
+
+        function vaciarCarrito() {
+            if (confirm('¿Estás seguro de vaciar todo el carrito?')) {
+                localStorage.removeItem('carrito');
+                mostrarCarrito();
+            }
+        }
+
+        function finalizarCompra() {
+            const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            
+            if (carrito.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+
+            const metodoPago = document.getElementById('metodoPago').value;
+            if (!metodoPago) {
+                alert('Por favor selecciona un método de pago');
+                return;
+            }
+
+            // Guardar información de la compra
+            const envioSeleccionado = document.querySelector('input[name="envio"]:checked');
+            const costoEnvio = envioSeleccionado ? parseInt(envioSeleccionado.value) : 0;
+            const garantia = document.getElementById('garantia').checked;
+            const factura = document.getElementById('factura').checked;
+            const regalo = document.getElementById('regalo').checked;
+            const comentarios = document.getElementById('comentarios').value;
+
+            const datosCompra = {
+                productos: carrito,
+                metodoPago: metodoPago,
+                costoEnvio: costoEnvio,
+                garantiaExtendida: garantia,
+                solicitaFactura: factura,
+                esRegalo: regalo,
+                comentarios: comentarios
+            };
+
+            localStorage.setItem('ultimaCompra', JSON.stringify(datosCompra));
+            
+            // Redirigir a página de confirmación
+            window.location.href = 'confirmacion.html';
+        }
+
+        // Actualizar total cuando cambie la garantía
+        document.addEventListener('DOMContentLoaded', function() {
+            const garantia = document.getElementById('garantia');
+            if (garantia) {
+                garantia.addEventListener('change', calcularTotal);
+            }
+        });
+    </script>
+</body>
+</html>

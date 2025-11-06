@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmación - TechStore</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">🔷 TechStore</h1>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="registro.html">Registrarse</a></li>
+                    <li><a href="tienda.html">Tienda</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sección de Confirmación -->
+    <section class="confirmacion-section">
+        <div class="container">
+            
+            <!-- Mensaje Principal de Éxito -->
+            <div class="confirmacion-header">
+                <div class="check-icon">✓</div>
+                <h2>¡Compra Realizada con Éxito!</h2>
+                <p class="numero-orden">Número de Orden: <strong id="numeroOrden"></strong></p>
+            </div>
+
+            <!-- Datos del Cliente -->
+            <div class="confirmacion-card">
+                <h3>📋 Datos del Cliente</h3>
+                <div id="datosCliente" class="datos-detalle"></div>
+            </div>
+
+            <!-- Detalles de la Compra -->
+            <div class="confirmacion-card">
+                <h3>🛍️ Detalles de la Compra</h3>
+                <div class="tabla-confirmacion">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Precio Unitario</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productosConfirmacion">
+                            <!-- Se llenará con JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Información de Envío y Pago -->
+            <div class="confirmacion-card">
+                <h3>📦 Información de Envío y Pago</h3>
+                <div id="infoEnvioPago" class="datos-detalle"></div>
+            </div>
+
+            <!-- Resumen Total -->
+            <div class="confirmacion-card resumen-total-card">
+                <h3>💰 Resumen Total</h3>
+                <div class="resumen-final">
+                    <div class="resumen-linea">
+                        <span>Subtotal de productos:</span>
+                        <span id="subtotalFinal">Q0.00</span>
+                    </div>
+                    <div class="resumen-linea">
+                        <span>Costo de envío:</span>
+                        <span id="envioFinal">Q0.00</span>
+                    </div>
+                    <div class="resumen-linea" id="garantiaLinea" style="display: none;">
+                        <span>Garantía extendida:</span>
+                        <span>Q200.00</span>
+                    </div>
+                    <div class="resumen-linea total-final">
+                        <span>Total a Pagar:</span>
+                        <span id="totalFinal">Q0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mensaje Final -->
+            <div class="mensaje-final">
+                <p>📧 Se ha enviado un correo de confirmación a tu email con todos los detalles de tu compra.</p>
+                <p>📞 Si tienes alguna pregunta, contáctanos al: <strong>2345-6789</strong></p>
+                <p>⏰ Tiempo estimado de entrega: <strong>3-5 días hábiles</strong></p>
+            </div>
+
+            <!-- Botones de Acción -->
+            <div class="acciones-confirmacion">
+                <a href="index.html" class="btn-secondary">Volver al Inicio</a>
+                <a href="tienda.html" class="btn-secondary">Seguir Comprando</a>
+                <button onclick="imprimirOrden()" class="btn-imprimir">🖨️ Imprimir Orden</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 TechStore. Todos los derechos reservados.</p>
+            <p>Proyecto Final - Programación 2</p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== MOSTRAR CONFIRMACIÓN DE COMPRA ==========
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            mostrarConfirmacion();
+        });
+
+        function mostrarConfirmacion() {
+            // Obtener datos de la compra
+            const ultimaCompra = JSON.parse(localStorage.getItem('ultimaCompra'));
+            const datosUsuario = JSON.parse(localStorage.getItem('usuarioRegistrado'));
+
+            if (!ultimaCompra) {
+                alert('No hay información de compra');
+                window.location.href = 'tienda.html';
+                return;
+            }
+
+            // Generar número de orden aleatorio
+            const numeroOrden = 'ORD-' + Math.floor(Math.random() * 1000000);
+            document.getElementById('numeroOrden').textContent = numeroOrden;
+
+            // Mostrar datos del cliente
+            const datosCliente = document.getElementById('datosCliente');
+            if (datosUsuario) {
+                datosCliente.innerHTML = `
+                    <p><strong>Nombre:</strong> ${datosUsuario.nombre}</p>
+                    <p><strong>Email:</strong> ${datosUsuario.email}</p>
+                    <p><strong>Teléfono:</strong> ${datosUsuario.telefono}</p>
+                    <p><strong>Dirección:</strong> ${datosUsuario.direccion}</p>
+                    <p><strong>Departamento:</strong> ${datosUsuario.departamento}</p>
+                `;
+            } else {
+                datosCliente.innerHTML = `
+                    <p><strong>Cliente:</strong> Usuario registrado</p>
+                `;
+            }
+
+            // Mostrar productos
+            const productosConfirmacion = document.getElementById('productosConfirmacion');
+            let subtotal = 0;
+
+            ultimaCompra.productos.forEach(producto => {
+                const subtotalProducto = producto.precio * producto.cantidad;
+                subtotal += subtotalProducto;
+
+                const fila = document.createElement('tr');
+                fila.innerHTML = `
+                    <td>${producto.nombre}</td>
+                    <td>${producto.cantidad}</td>
+                    <td>Q${producto.precio.toLocaleString()}</td>
+                    <td>Q${subtotalProducto.toLocaleString()}</td>
+                `;
+                productosConfirmacion.appendChild(fila);
+            });
+
+            // Mostrar información de envío y pago
+            const infoEnvioPago = document.getElementById('infoEnvioPago');
+            
+            let metodoEnvio = 'Recoger en tienda';
+            if (ultimaCompra.costoEnvio === 50) {
+                metodoEnvio = 'Envío estándar (3-5 días)';
+            } else if (ultimaCompra.costoEnvio === 100) {
+                metodoEnvio = 'Envío express (1-2 días)';
+            }
+
+            let metodoPagoTexto = ultimaCompra.metodoPago;
+            if (metodoPagoTexto === 'tarjeta') {
+                metodoPagoTexto = 'Tarjeta de Crédito/Débito';
+            } else if (metodoPagoTexto === 'efectivo') {
+                metodoPagoTexto = 'Efectivo contra entrega';
+            } else if (metodoPagoTexto === 'transferencia') {
+                metodoPagoTexto = 'Transferencia Bancaria';
+            }
+
+            let opcionesAdicionales = [];
+            if (ultimaCompra.solicitaFactura) opcionesAdicionales.push('Factura solicitada');
+            if (ultimaCompra.esRegalo) opcionesAdicionales.push('Es un regalo');
+            if (ultimaCompra.garantiaExtendida) opcionesAdicionales.push('Garantía extendida');
+
+            infoEnvioPago.innerHTML = `
+                <p><strong>Método de envío:</strong> ${metodoEnvio}</p>
+                <p><strong>Método de pago:</strong> ${metodoPagoTexto}</p>
+                ${opcionesAdicionales.length > 0 ? `<p><strong>Opciones:</strong> ${opcionesAdicionales.join(', ')}</p>` : ''}
+                ${ultimaCompra.comentarios ? `<p><strong>Comentarios:</strong> ${ultimaCompra.comentarios}</p>` : ''}
+            `;
+
+            // Calcular total
+            const costoGarantia = ultimaCompra.garantiaExtendida ? 200 : 0;
+            const total = subtotal + ultimaCompra.costoEnvio + costoGarantia;
+
+            // Mostrar resumen
+            document.getElementById('subtotalFinal').textContent = `Q${subtotal.toLocaleString()}`;
+            document.getElementById('envioFinal').textContent = `Q${ultimaCompra.costoEnvio.toLocaleString()}`;
+            document.getElementById('totalFinal').textContent = `Q${total.toLocaleString()}`;
+
+            if (ultimaCompra.garantiaExtendida) {
+                document.getElementById('garantiaLinea').style.display = 'flex';
+            }
+
+            // Limpiar el carrito después de mostrar la confirmación
+            localStorage.removeItem('carrito');
+        }
+
+        function imprimirOrden() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
